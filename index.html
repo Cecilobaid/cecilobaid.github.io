@@ -195,13 +195,156 @@ body[data-route="roadmap"] .roadmap{padding-top:46px}
   font-size: 14px;
 }
 
+
+/* Consistent portfolio heading hierarchy and footer readability */
+.section-top h2,
+.page-heading {
+  font-size: clamp(26px, 3vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  color: #174A78;
+}
+#about .about-bio h2,
+#about .about-education h2,
+#about .about-subsection h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  color: #174A78;
+}
+.project h3,
+.road-card h3,
+#about .training-card h3 {
+  font-size: 19px;
+  line-height: 1.3;
+  color: #183B5A;
+}
+#about .about-bio p {
+  font-size: 14px;
+}
+footer .foot > span {
+  color: #263445;
+  font-weight: 500;
+}
+
+
+/* Clean sans-serif typography; preserve the personal name wordmark. */
+:root { --heading-font: "Segoe UI", Arial, sans-serif; }
+.nav .brand, .nav .monogram {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.project h3,
+.road-card h3,
+#about .training-card h3 {
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.project-brand strong {
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+
+
+/* Compact About layout and stronger readable typography. */
+#about { padding-top: 28px; }
+#about .section-top { margin-bottom: 14px; }
+#about .page-heading { margin-bottom: 5px; }
+#about .about-subsection { padding-top: 22px; }
+#about .about-subsection h2 { margin-bottom: 12px; }
+#about .about-bio { padding: 20px 24px; }
+#about .about-bio p { font-size: 15px; line-height: 1.6; }
+#about .about-education { padding: 18px 24px; }
+#about .education-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+#about .education-list strong { font-size: 16px; color: #183B5A; }
+#about .education-list li { font-size: 15px; }
+#about .training-card .training-provider {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.project-brand span.category { font-size: 14px; line-height: 1.4; }
+.project .status { font-size: 12px; }
+.project-body > p,
+.summary,
+#about .training-card p:not(.training-provider),
+#about .cert-list {
+  font-size: 15px;
+}
+.section-top p,
+.project-body > p,
+.summary,
+#about .about-bio p,
+#about .training-card p:not(.training-provider),
+#about .education-list li,
+#about .cert-list,
+footer .foot > span {
+  color: #000000;
+}
+@media (max-width: 800px) {
+  #about .education-list { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 580px) {
+  #about { padding-top: 20px; }
+  #about .about-bio, #about .about-education { padding: 16px; }
+  .project-brand span.category { font-size: 13px; }
+}
+
+
+/* Executive experience and training cards: names, dates and designations. */
+#about .training-card .training-provider {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+#about .provider-name {
+  position: relative;
+  padding-left: 12px;
+  color: #000000;
+  font-size: 21px;
+  font-weight: 700;
+}
+#about .provider-name::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .12em;
+  bottom: .12em;
+  width: 4px;
+  border-radius: 2px;
+  background: #38BDF8;
+}
+#about .provider-timeline {
+  margin-left: auto;
+  color: #000000;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+#about .experience-grid .training-card h3,
+#about .applied-grid .training-card h3 {
+  color: #174A78;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+@media (max-width: 580px) {
+  #about .provider-name { flex-basis: 100%; }
+  #about .provider-timeline { margin-left: 12px; }
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation">
 <a href="#home" class="brand" data-route="home" aria-label="Cecil Obaid, homepage"><span class="monogram" aria-hidden="true">CO</span>Cecil Obaid</a>
-<div class="nav-links"><a href="#projects" data-route="projects">Current projects</a><a href="#roadmap" data-route="roadmap">In development</a><a href="#about" data-route="about">About</a><a class="contact" href="https://www.linkedin.com/in/cecil-obaid-36839b368/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+<div class="nav-links"><a href="#about" data-route="about">About me</a><a href="#projects" data-route="projects">Current projects</a><a href="#roadmap" data-route="roadmap">In development</a><a class="contact" href="https://www.linkedin.com/in/cecil-obaid-36839b368/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
 </nav></header>
 <main id="main" tabindex="-1">
 <div id="home" class="hero" data-view="home"><div class="wrap hero-inner">
@@ -231,25 +374,23 @@ body[data-route="roadmap"] .roadmap{padding-top:46px}
 <section id="about" class="about-page" data-view="about">
 <div class="wrap">
 <div class="section-top"><div><h1 class="page-heading">About me</h1><p>Academic background, professional experience, and applied analytics.</p></div></div>
-<div class="about-overview"><div class="about-bio">
-<h2>Cecil Obaid</h2>
+<div class="about-bio">
 <p>I am pursuing a B.S. in Data Science at Arizona State University, with an MBA and a B.S. in Mathematics and Statistics. My professional background spans business operations, hospitality, HOA community management, and nonprofit leadership.</p>
 <p>Throughout my career, I have worked with operational challenges, management reporting, and service delivery. I am now building on that experience through data science, using analytical methods and interactive applications to make information more useful for decision-making.</p>
 <p>My areas of interest include business intelligence, operational analytics, data visualization, application development, and educational technology.</p>
-</div><div class="about-education">
-<h2>Education</h2>
-<ul class="education-list">
+</div>
+<section class="about-subsection education-section"><h2>Education</h2>
+<div class="about-education"><ul class="education-list">
 <li><strong>B.S. Data Science</strong>Arizona State University · In progress</li>
 <li><strong>Master of Business Administration (MBA)</strong>National Institute of Business Administration</li>
 <li><strong>B.S. Mathematics &amp; Statistics</strong>University of Peshawar</li>
-</ul>
-</div></div>
+</ul></div></section>
 <section class="about-subsection"><h2>Professional experience</h2>
 <div class="experience-grid">
-<article class="training-card"><p class="training-provider">Associa PMG Houston · November 2026–present</p><h3>ACC &amp; Deed Restriction Enforcement Manager</h3><p>Oversee architectural review and deed restriction workflows, review operational records, identify follow-up needs, and translate management priorities into reporting and analytics requirements.</p></article>
-<article class="training-card"><p class="training-provider">Developing Future · May 2020–present</p><h3>Program Director (Volunteer)</h3><p>Support nonprofit initiatives involving workforce readiness, immigration information, and community services. Coordinate programs and review documentation while maintaining confidentiality.</p></article>
-<article class="training-card"><p class="training-provider">Crowne Plaza Hotel · April 2021–August 2023</p><h3>Assistant General Manager</h3><p>Supervised hotel operations, coordinated departmental reporting, reviewed operational records, and identified service improvement opportunities.</p></article>
-<article class="training-card"><p class="training-provider">Earlier professional experience</p><h3>Hospitality &amp; program management</h3><p>Held roles in hotel operations, night audit supervision, and program management, developing practical experience in team coordination, operational performance, and service delivery.</p></article>
+<article class="training-card"><div class="training-provider"><span class="provider-name">Associa PMG Houston</span><span class="provider-timeline">November 2026–present</span></div><h3>ACC &amp; Deed Restriction Enforcement Manager</h3><p>Oversee architectural review and deed restriction workflows, review operational records, identify follow-up needs, and translate management priorities into reporting and analytics requirements.</p></article>
+<article class="training-card"><div class="training-provider"><span class="provider-name">Developing Future</span><span class="provider-timeline">May 2020–present</span></div><h3>Program Director (Volunteer)</h3><p>Support nonprofit initiatives involving workforce readiness, immigration information, and community services. Coordinate programs and review documentation while maintaining confidentiality.</p></article>
+<article class="training-card"><div class="training-provider"><span class="provider-name">Crowne Plaza Hotel</span><span class="provider-timeline">April 2021–August 2023</span></div><h3>Assistant General Manager</h3><p>Supervised hotel operations, coordinated departmental reporting, reviewed operational records, and identified service improvement opportunities.</p></article>
+<article class="training-card"><div class="training-provider"><span class="provider-name">Earlier professional experience</span></div><h3>Hospitality &amp; program management</h3><p>Held roles in hotel operations, night audit supervision, and program management, developing practical experience in team coordination, operational performance, and service delivery.</p></article>
 </div></section>
 <section class="about-subsection"><h2>Technical skills</h2><div class="skills-list">
 <div class="training-card"><h3>Data analysis &amp; computing</h3><div class="skills" aria-label="Data analysis and computing skills"><span class="skill">MATLAB</span><span class="skill">Java</span><span class="skill">Statistical reasoning</span><span class="skill">Hypothesis testing</span></div></div>
@@ -258,11 +399,11 @@ body[data-route="roadmap"] .roadmap{padding-top:46px}
 </div></section>
 <section id="applied" class="applied about-subsection"><div class="section-top"><div><h2>Applied analytics &amp; training</h2><p>Hands-on analytics projects and professional learning.</p></div></div>
 <div class="applied-grid">
-<article class="training-card"><p class="training-provider">The Global Career Accelerator · 2025</p><h3>Four Excel &amp; Tableau analytics projects</h3><p>Completed four practical projects focused on data analysis, visualization, and business recommendations.</p><ul class="summary"><li>Excel analysis in a Recording Academy (GRAMMY Awards) learning context</li><li>Tableau dashboards in an Intel learning context</li></ul></article>
-<article class="training-card"><p class="training-provider">Forage · December 2026</p><h3>Deloitte Australia Data Analytics Job Simulation</h3><p>Completed practical tasks in data analysis and forensic technology through a virtual job simulation.</p><ul class="summary"><li>Data analysis and investigation</li><li>Forensic technology</li></ul></article>
+<article class="training-card"><div class="training-provider"><span class="provider-name">The Global Career Accelerator</span><span class="provider-timeline">2025</span></div><h3>Four Excel &amp; Tableau analytics projects</h3><p>Completed four practical projects focused on data analysis, visualization, and business recommendations.</p><ul class="summary"><li>Excel analysis in a Recording Academy (GRAMMY Awards) learning context</li><li>Tableau dashboards in an Intel learning context</li></ul></article>
+<article class="training-card"><div class="training-provider"><span class="provider-name">Forage</span><span class="provider-timeline">December 2026</span></div><h3>Deloitte Australia Data Analytics Job Simulation</h3><p>Completed practical tasks in data analysis and forensic technology through a virtual job simulation.</p><ul class="summary"><li>Data analysis and investigation</li><li>Forensic technology</li></ul></article>
 </div></section>
 
-<section class="about-subsection credentials-last"><h2>Certifications</h2><div class="training-card"><p class="training-provider">The Global Career Accelerator · 2025</p><ul class="cert-list"><li>Data Analysis Certification · June 2025</li><li>Data Visualization Certification · August 2025</li><li>AI Professional Skills Certification · August 2025</li><li>Intercultural Skills Certification · August 2025</li></ul></div></section>
+<section class="about-subsection credentials-last"><h2>Certifications</h2><div class="training-card"><div class="training-provider"><span class="provider-name">The Global Career Accelerator</span><span class="provider-timeline">2025</span></div><ul class="cert-list"><li>Data Analysis Certification · June 2025</li><li>Data Visualization Certification · August 2025</li><li>AI Professional Skills Certification · August 2025</li><li>Intercultural Skills Certification · August 2025</li></ul></div></section>
 </div></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 Cecil Obaid. All rights reserved.</span><a class="footer-home" href="#home">Portfolio home</a></div></footer>
