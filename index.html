@@ -84,7 +84,7 @@ h2{font-weight:700;letter-spacing:-.025em}
 @media(max-width:580px){.project-brand strong{font-size:19px}}
 
 /* Nameplate and applied experience */
-.hero-name{font-family:Cambria,Georgia,"Times New Roman",serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,4.4vw,58px);letter-spacing:.035em;line-height:1.1}
+.hero-name{font-family:Cambria,Georgia,"Times New Roman",serif;font-weight:700;text-transform:none;font-size:clamp(34px,4.4vw,58px);letter-spacing:.035em;line-height:1.1}
 .applied{padding-top:2px;padding-bottom:40px}
 .applied-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .training-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
@@ -368,13 +368,165 @@ footer .foot > span {
 }
 #home .button.outline:hover { background: #163B5B0D; }
 
+
+/* Compact, rounded home banner — aligned with the project cards. */
+#home.hero {
+  width: min(1180px, calc(100% - 64px));
+  margin: 20px auto 0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+#home .hero-inner {
+  width: calc(100% - 56px);
+  padding-block: 26px;
+  gap: 28px;
+}
+#home .eyebrow { margin-bottom: 8px; }
+#home .hero-name {
+  font-size: clamp(30px, 3.55vw, 46px);
+  margin-bottom: 11px;
+}
+#home .specialty {
+  margin-bottom: 9px;
+  white-space: normal;
+}
+#home .intro {
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+@media (max-width: 1100px) {
+  #home .hero-inner { gap: 18px; }
+  #home .credentials { padding-top: 14px; }
+}
+@media (max-width: 960px) {
+  #home.hero { width: calc(100% - 40px); }
+}
+@media (max-width: 580px) {
+  #home.hero {
+    width: calc(100% - 32px);
+    margin-top: 14px;
+    border-radius: 14px;
+  }
+  #home .hero-inner {
+    width: calc(100% - 36px);
+    padding-block: 20px;
+  }
+  #home .hero-name { font-size: clamp(29px, 8.3vw, 38px); }
+}
+
+
+/* Navigation — match the primary hero CTA. */
+.nav-links { gap: 10px; }
+.nav-links a[data-route] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 14px;
+  margin: 0;
+  background: #163B5B;
+  border: 1px solid #163B5B;
+  border-radius: 8px;
+  color: #FFFFFF;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.nav-links a[data-route]:hover { background: #102F49; color: #FFFFFF; }
+.nav-links a[data-route][aria-current="page"] {
+  background: #245F85;
+  border-color: #245F85;
+  color: #FFFFFF;
+  box-shadow: inset 0 -3px 0 #38BDF8;
+}
+.nav-links a[aria-current="page"]::after { content: none; }
+.nav-links .contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 148px; }
+  .nav { flex-direction: column; align-items: flex-start; padding-block: 12px; gap: 10px; min-height: 0; }
+  .nav-links { width: 100%; gap: 8px; justify-content: flex-start; }
+  .nav-links a[data-route] { padding-inline: 12px; }
+}
+@media (max-width: 580px) {
+  html { scroll-padding-top: 174px; }
+  .nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 13px; }
+  .nav-links a[data-route], .nav-links .contact { margin: 0; padding-inline: 8px; min-height: 38px; }
+}
+
+
+/* Final section rhythm and consistent navy action buttons. */
+#about.about-page {
+  padding-block: 22px 30px;
+}
+#about .page-heading,
+#about .about-subsection h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+#about .page-heading { margin: 0 0 4px; }
+#about .section-top { margin-bottom: 12px; }
+#about .section-top p { line-height: 1.45; }
+#about .about-subsection { padding-top: 22px; }
+#about .about-subsection h2 { margin-bottom: 12px; }
+#about .about-bio,
+#about .about-education,
+#about .experience-grid .training-card {
+  padding: 16px 20px;
+}
+#about .about-bio p { margin-bottom: 10px; }
+#about .about-bio p:last-child { margin-bottom: 0; }
+
+/* Match LinkedIn and View GitHub to the primary button styling. */
+.nav-links .contact {
+  background: #163B5B;
+  color: #FFFFFF;
+  border: 1px solid #163B5B;
+  border-radius: 8px;
+  padding: 9px 14px;
+  line-height: 1.35;
+}
+.nav-links .contact:hover {
+  background: #245F85;
+  color: #FFFFFF;
+  border-color: #245F85;
+}
+.nav-links a[data-route]:hover { background: #245F85; color: #FFFFFF; }
+#home .button.outline,
+#home .button.primary {
+  background: #163B5B;
+  border: 1px solid #163B5B;
+  color: #FFFFFF;
+}
+#home .button.outline:hover,
+#home .button.primary:hover {
+  background: #245F85;
+  border-color: #245F85;
+  color: #FFFFFF;
+}
+@media (max-width: 760px) {
+  .nav-links .contact { padding-inline: 12px; }
+}
+@media (max-width: 580px) {
+  #about .about-bio,
+  #about .about-education,
+  #about .experience-grid .training-card { padding: 16px; }
+  .nav-links .contact { padding-inline: 8px; }
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation">
 <a href="#home" class="brand" data-route="home" aria-label="Cecil Obaid, homepage"><span class="monogram" aria-hidden="true">CO</span>Cecil Obaid</a>
-<div class="nav-links"><a href="#about" data-route="about">About me</a><a href="#projects" data-route="projects">Current projects</a><a href="#roadmap" data-route="roadmap">In development</a><a class="contact" href="https://www.linkedin.com/in/cecil-obaid-36839b368/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+<div class="nav-links"><a href="#about" data-route="about">About me</a><a href="#projects" data-route="projects">Current projects</a><a href="#roadmap" data-route="roadmap">Upcoming projects</a><a class="contact" href="https://www.linkedin.com/in/cecil-obaid-36839b368/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
 </nav></header>
 <main id="main" tabindex="-1">
 <div id="home" class="hero" data-view="home"><div class="wrap hero-inner">
@@ -391,7 +543,7 @@ footer .foot > span {
 <article class="project"><div class="project-brand hoa"><span class="appmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 21h18M5 21V6h8v15m0-10h6v10M8 9h2m-2 4h2m-2 4h2m6-3h1m-1 3h1"/></svg></span><div><strong>HOA Community<span class="brand-accent">Pulse</span></strong><span class="category">HOA Intelligence &amp; Analytics</span></div></div><div class="project-body">
 <span class="status">Published · Demo</span><h3>Community operations analytics</h3><p>An interactive management dashboard designed to support HOA leaders in monitoring operational performance, prioritizing unresolved work, and identifying historical trends across residential communities. Uses synthetic demonstration data to showcase practical business intelligence.</p><ul class="summary"><li>Resident Requests, Architectural Review, Maintenance Management, and Deed Restrictions</li><li>Outstanding workload, historical performance, and community comparisons</li><li>Management Action Center with priority indicators and follow-up tracking</li><li>Interactive analytics, PDF reports, and Excel exports</li></ul><a class="project-link" href="https://cecilobaid.github.io/hoa-communitypulse/" target="_blank" rel="noopener noreferrer">Explore HOA CommunityPulse <span aria-hidden="true">↗</span></a></div></article>
 </div></section>
-<section id="roadmap" class="wrap roadmap" data-view="roadmap"><div class="section-top"><div><h2>Projects in development</h2><p>Upcoming applications and concepts, with their intended scope.</p></div></div><div class="projects">
+<section id="roadmap" class="wrap roadmap" data-view="roadmap"><div class="section-top"><div><h2>Upcoming projects</h2><p>Upcoming applications and concepts, with their intended scope.</p></div></div><div class="projects">
 <article class="project upcoming dr"><div class="project-brand"><span class="appmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span><div><strong>DataRefine</strong><span class="category">Data Quality &amp; Preparation</span></div></div><div class="project-body"><span class="status">Under development</span><h3>Data quality and preparation engine</h3><p>An industry-independent data quality platform designed to turn inconsistent, incomplete, or duplicate records into reliable datasets for analysis. The planned approach uses Python, pandas, and SQL to support a traceable data preparation workflow.</p><ul class="summary"><li>Data ingestion and profiling</li><li>Validation rules, duplicate detection, and data transformation</li><li>Quarantine invalid records and preserve an audit trail</li><li>Data quality scoring and reporting</li></ul></div></article>
 <article class="project upcoming pi"><div class="project-brand"><span class="appmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 21v-5m4 5v-8m4 8V15m4 6V10m4 11V6M3 11l5-5 4 3 8-7m-4 0h4v4"/></svg></span><div><strong>PredictIQ</strong><span class="category">Predictive Analytics &amp; Forecasting</span></div></div><div class="project-body"><span class="status">Planned</span><h3>Predictive decision support</h3><p>A planned analytics application that will explore how historical patterns, forecasting, and predictive models can help organizations anticipate future outcomes and make better-informed decisions.</p><ul class="summary"><li>Explore historical trends and relationships</li><li>Forecast future outcomes and visualize predictions</li><li>Evaluate model performance and communicate uncertainty</li><li>Translate analytical results into decision-support insights</li></ul></div></article>
 <article class="project upcoming thriller"><div class="project-brand"><span class="appmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4a3 3 0 0 0-5 3 3 3 0 0 0 0 6 4 4 0 0 0 6 5l2 2V4m0 3h4l3-3m-7 8h6m-6 5h4l3 3M8 7v3m-3 3h3"/><circle cx="20" cy="3.5" r="1.2"/><circle cx="20" cy="12" r="1.2"/><circle cx="20" cy="20.5" r="1.2"/></svg></span><div><strong>Game Project (Confidential)</strong><span class="category">Narrative-Driven Game</span></div></div><div class="project-body"><span class="status">Future project</span><h3>The future of AI and humanity</h3><p>A planned investigative thriller exploring the potential threats, ethical dilemmas, and societal consequences of an increasingly AI-driven future. In a world that depends on intelligent systems, players must question the reliability of information, investigate conflicting evidence, and confront difficult choices about trust, power, and human agency.</p><aside class="game-teaser" aria-label="Game project concept teaser">
